@@ -12,6 +12,22 @@ namespace GraphQLDemo.API.Services.Courses
             _contextFactory = contextFactory;   
         }
 
+        public async Task<IEnumerable<CourseDTO>> GetAll()
+        {
+            using (SchoolDbContext context = _contextFactory.CreateDbContext())
+            {
+                return await context.Courses!.ToListAsync();
+            }
+        }
+
+        public async Task<CourseDTO> GetById(Guid courseId)
+        {
+            using (SchoolDbContext context = _contextFactory.CreateDbContext())
+            {
+                return await context.Courses!.FirstOrDefaultAsync(x => x.Id == courseId);
+            }
+        }
+
         public async Task<CourseDTO> Create(CourseDTO course)
         {
             using(SchoolDbContext context = _contextFactory.CreateDbContext())

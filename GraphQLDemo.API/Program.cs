@@ -1,8 +1,10 @@
+using GraphQLDemo.API.DataLoaders;
 using GraphQLDemo.API.Schema.Mutations;
 using GraphQLDemo.API.Schema.Queries;
 using GraphQLDemo.API.Schema.Subscriptions;
 using GraphQLDemo.API.Services;
 using GraphQLDemo.API.Services.Courses;
+using GraphQLDemo.API.Services.Instructors;
 using Microsoft.EntityFrameworkCore;
 
 namespace GraphQLDemo.API
@@ -21,6 +23,8 @@ namespace GraphQLDemo.API
 
             builder.Services.AddPooledDbContextFactory<SchoolDbContext>(o => o.UseSqlite(builder.Configuration.GetConnectionString("default")));
             builder.Services.AddScoped<CoursesRepository>();
+            builder.Services.AddScoped<InstructorsRepository>();
+            builder.Services.AddScoped<InstructorDataLoader>();
 
             var app = builder.Build();
 

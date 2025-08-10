@@ -69,7 +69,15 @@ namespace GraphQLDemo.API.Schema.Mutations
 
         public async Task<bool> DeleteCourse(Guid id)
         {
-            return await _coursesRepository.Delete(id);
+            try
+            {
+                return await _coursesRepository.Delete(id);
+            }
+            catch (Exception)
+            {
+
+                return false;
+            }
         }
     }
 }
